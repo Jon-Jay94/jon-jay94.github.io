@@ -2,7 +2,7 @@
 title: "Trading Volume and Monetary Policy Surprises"
 permalink: /papers/trading-volume-and-monetary-policy-surprises/
 author_profile: true
-description: "Introduces the Volume-Based Monetary Policy Surprise (VBS), which determines announcement-specific event windows and loadings from observed trading volume."
+description: "Introduces the Volume-based Monetary Policy Surprise (VBS), which determines announcement-specific event windows and loadings from observed trading volume."
 
 # Google Scholar (Highwire Press) metadata.
 # Surname-first form is required here so Scholar parses the family name
@@ -22,7 +22,7 @@ Working paper, 2025</p>
 <h2>Abstract</h2>
 
 <div class="paper__abstract" markdown="1">
-High-frequency identification of the causal effects of monetary policy relies on measuring monetary policy surprises--changes in interest rate futures prices in narrow windows around FOMC announcements. This paper revisits two key assumptions in their construction: fixed event windows and fixed loadings across the term structure. I introduce the Volume-Based Monetary Policy Surprise (VBS), which determines announcement-specific event windows and loadings from observed trading volume. Relaxing these assumptions substantially increases the estimated effects of monetary policy: the VBS doubles the impact on Treasury yields and equity markets and generates sizable impacts on macroeconomic aggregates. The flexible event windows capture price discovery that often extends beyond conventional 30-minute windows. The flexible loadings naturally shift toward longer-dated contracts when the Federal Reserve relies on forward guidance about future policy.
+This paper revisits two key assumptions behind high-frequency monetary policy surprises: fixed event windows and fixed loadings across the term structure. I introduce the Volume-based Monetary Policy Surprise (VBS), which determines announcement-specific event windows and loadings from observed trading volume. Relaxing these assumptions substantially increases the estimated effects of monetary policy: the VBS doubles the impact on Treasury yields and leads to a decline in consumer prices more than three times larger than with conventional surprises. The difference arises because its windows capture extended price discovery and its loadings adapt when the Federal Reserve communicates about the path of interest rates.
 </div>
 
 <div class="paper__links">
