@@ -27,6 +27,7 @@ This paper revisits two key assumptions behind high-frequency monetary policy su
 
 <div class="paper__links">
   <a href="/files/jonascamargosjensen_jmp.pdf" class="btn btn--small">Download PDF</a>
+  <a href="/files/jonascamargosjensen_jmp_internet_appendix.pdf" class="btn btn--small">Internet Appendix</a>
   <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5859784" class="btn btn--small">SSRN</a>
 </div>
 

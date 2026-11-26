@@ -9,6 +9,7 @@ Usage:
   badges=""
   page_url="/papers/some-paper/"
   draft_url="/files/jmp_draft.pdf"
+  appendix_url="/files/jmp_internet_appendix.pdf"
   ssrn_url="https://ssrn.com/..."
   bibtex='@techreport{jensen2025,...}'
   abstract="One-line teaser for homepage."
@@ -60,6 +61,12 @@ Usage:
       {% if include.draft_url %}
         <a href="{{ include.draft_url }}" class="btn btn--small" target="_blank" rel="noopener noreferrer">
           Draft
+        </a>
+      {% endif %}
+
+      {% if include.appendix_url %}
+        <a href="{{ include.appendix_url }}" class="btn btn--small" target="_blank" rel="noopener noreferrer">
+          Internet Appendix
         </a>
       {% endif %}
 

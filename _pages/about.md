@@ -13,6 +13,7 @@ jmp:
     This paper revisits two key assumptions behind high-frequency monetary policy surprises: fixed event windows and fixed loadings across the term structure. I introduce the Volume-based Monetary Policy Surprise (VBS), which determines announcement-specific event windows and loadings from observed trading volume. Relaxing these assumptions substantially increases the estimated effects of monetary policy: the VBS doubles the impact on Treasury yields and leads to a decline in consumer prices more than three times larger than with conventional surprises. The difference arises because its windows capture extended price discovery and its loadings adapt when the Federal Reserve communicates about the path of interest rates.
   page_url: "/papers/trading-volume-and-monetary-policy-surprises/"
   draft_url: "/files/jonascamargosjensen_jmp.pdf"
+  appendix_url: "/files/jonascamargosjensen_jmp_internet_appendix.pdf"
   ssrn_url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5859784"
   bibtex: |-
     @techreport{camargosjensen2025vbs,
@@ -68,7 +69,7 @@ My research lies at the intersection of **monetary economics and asset pricing**
 
 ## Working Papers
 
-{% include paper.html title=page.jmp.title status=page.jmp.status page_url=page.jmp.page_url abstract=page.jmp.abstract draft_url=page.jmp.draft_url ssrn_url=page.jmp.ssrn_url bibtex=page.jmp.bibtex presentations=page.jmp.presentations expanded=true %}
+{% include paper.html title=page.jmp.title status=page.jmp.status page_url=page.jmp.page_url abstract=page.jmp.abstract draft_url=page.jmp.draft_url appendix_url=page.jmp.appendix_url ssrn_url=page.jmp.ssrn_url bibtex=page.jmp.bibtex presentations=page.jmp.presentations expanded=true %}
 
 {% include paper.html title=page.paper1.title coauthors=page.paper1.coauthors page_url=page.paper1.page_url abstract=page.paper1.abstract draft_url=page.paper1.draft_url bibtex=page.paper1.bibtex presentations=page.paper1.presentations expanded=false %}
 
