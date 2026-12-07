@@ -327,3 +327,17 @@ body.home .paper__details li::marker { color: #9ca3af; }
   color: #ffffff;
   text-decoration: none;
 }
+
+/* ===== Privacy link at the bottom of every page ===== */
+.site-footer {
+  position: absolute;          /* in the space the theme keeps free below the content */
+  bottom: 1.5rem;
+  width: 100%;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.site-footer a { color: var(--muted); text-decoration: none; }
+
+.site-footer a:hover,
+.site-footer a:focus { text-decoration: underline; }
