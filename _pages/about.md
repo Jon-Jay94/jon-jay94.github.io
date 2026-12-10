@@ -18,7 +18,7 @@ jmp:
   bibtex: |-
     @techreport{camargosjensen2025vbs,
       title={Trading Volume and Monetary Policy Surprises},
-      author={{Camargos Jensen}, Jonas},
+      author={Camargos-Jensen, Jonas},
       year={2025}
     }
   presentations: "AFA 2026 - Poster Session, 9th HEC Paris Finance PhD Workshop, Barcelona Summer Forum - Advances in Structural Shock Identification, 3rd PhD Workshop on Money & Finance at Sveriges Riksbank"
@@ -61,7 +61,7 @@ paper2:
 }
 </style>
 
-Hi, I'm Jonas Camargos Jensen. I'm a research economist in the Monetary Policy and Euro Area Economy Division at the **Banco de España**. I received my PhD in Financial Economics from the Frankfurt School of Finance & Management in 2026.
+Hi, I'm Jonas Camargos-Jensen. I'm a research economist in the Monetary Policy and Euro Area Economy Division at the **Banco de España**. I received my PhD in Financial Economics from the Frankfurt School of Finance & Management in 2026.
 
 My research lies at the intersection of **monetary economics and asset pricing**, focusing on how financial markets and central banks interact.
 

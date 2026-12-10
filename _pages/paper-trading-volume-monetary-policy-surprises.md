@@ -6,17 +6,17 @@ description: "Introduces the Volume-based Monetary Policy Surprise (VBS), which 
 
 # Google Scholar (Highwire Press) metadata.
 # Surname-first form is required here so Scholar parses the family name
-# "Camargos Jensen" correctly. Visible text uses natural order.
+# "Camargos-Jensen" correctly. Visible text uses natural order.
 citation_title: "Trading Volume and Monetary Policy Surprises"
 citation_authors:
-  - "Camargos Jensen, Jonas"
+  - "Camargos-Jensen, Jonas"
 citation_publication_date: "2025"
 citation_technical_report_institution: "Frankfurt School of Finance & Management"
 citation_technical_report_number: "SSRN Working Paper 5859784"
 citation_pdf_url: "https://jonasjensen.eu/files/jonascamargosjensen_jmp.pdf"
 ---
 
-<p class="paper__meta">Jonas Camargos Jensen<br>
+<p class="paper__meta">Jonas Camargos-Jensen<br>
 Working paper, 2025</p>
 
 <h2>Abstract</h2>
@@ -36,7 +36,7 @@ This paper revisits two key assumptions behind high-frequency monetary policy su
 <div class="bibtex">
 {% raw %}<pre class="bibtex-entry">@techreport{camargosjensen2025vbs,
   title  = {Trading Volume and Monetary Policy Surprises},
-  author = {{Camargos Jensen}, Jonas},
+  author = {Camargos-Jensen, Jonas},
   year   = {2025},
   type   = {SSRN Working Paper},
   number = {5859784},
