@@ -2,20 +2,18 @@
 layout: default
 ---
 {% comment %} Every page except the home page: papers, privacy, page not found. {% endcomment %}
-<main class="wrap page">
-
-  <nav class="topbar" aria-label="Site">
-    <a class="topbar__name" href="/">{{ site.title | escape }}</a>
-    <span class="topbar__links">
-      <a href="/">Research</a>
-      {% for link in site.data.navigation.main %}<a href="{{ link.url }}">{{ link.title | escape }}</a>
-      {% endfor %}
-    </span>
-  </nav>
-
-  <article>
-    {% if page.title %}<h1 class="page__title">{{ page.title | escape }}</h1>{% endif %}
-    {{ content }}
-  </article>
-
+{% assign paper = false %}{% if page.paper %}{% assign paper = site.data.papers | where: "id", page.paper | first %}{% endif %}
+{% assign heading = page.title | default: paper.title %}
+<div class="split">
+{% include panel.html %}
+<div class="split__main">
+<main class="page">
+<p class="page__back"><a href="/">Research</a></p>
+<article>
+{% if heading %}<h1 class="page__title">{{ heading | escape }}</h1>{% endif %}
+{{ content }}
+</article>
 </main>
+{% include footer.html %}
+</div>
+</div>

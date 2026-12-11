@@ -1,0 +1,32 @@
+---
+layout: page
+---
+{% comment %}
+A paper's own page, written from the paper's entry in _data/papers.yml.
+A page uses this template by naming the paper in its header: "paper: <id>".
+{% endcomment %}
+{% assign paper = site.data.papers | where: "id", page.paper | first %}
+<p class="paper__meta">{{ paper.authors }}{% if paper.kind or paper.venue %}<br>
+{% if paper.venue %}{{ paper.venue }}{% else %}{{ paper.kind }}{% if paper.year %}, {{ paper.year }}{% endif %}{% endif %}{% endif %}</p>
+
+{% if paper.abstract %}<h2>Abstract</h2>
+
+<div class="paper__abstract">{{ paper.abstract | markdownify }}</div>{% endif %}
+
+{% if paper.pdf or paper.links %}<div class="paper__links">
+  {% if paper.pdf %}<a href="{{ paper.pdf }}" class="btn btn--small">Download PDF</a>{% endif %}
+  {% for link in paper.links %}<a href="{{ link.url }}" class="btn btn--small">{{ link.title }}</a>
+  {% endfor %}
+</div>{% endif %}
+
+{% if paper.bibtex %}<h2>Citation</h2>
+
+<pre class="bibtex-entry">{{ paper.bibtex | escape }}</pre>{% endif %}
+
+{% if paper.presentations %}<h2>Selected presentations</h2>
+
+<p class="paper__presentations">{{ paper.presentations }}{% if paper.note %} {{ paper.note }}{% endif %}</p>{% endif %}
+
+<hr class="section-rule">
+
+<p class="paper__small"><a href="/">&larr; Back to all research</a></p>

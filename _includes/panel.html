@@ -1,0 +1,39 @@
+{% comment %}
+The panel: name and role, the introduction, the section links, the photo and
+the profile links. Every page shows it. From a 1024px window up it stays put on
+the left; below that it is the head of the page, and pages other than the home
+page then show only the name, the role and the links.
+
+Usage: {% include panel.html home=true %}   (home=true makes the name the page's heading)
+
+The introduction is the text of the home page, _pages/about.md.
+The links come from _data/links.yml, the sections from _data/papers.yml.
+{% endcomment %}
+{% assign home_page = site.pages | where: "layout", "home" | first %}
+{% assign sections = site.data.papers | map: "section" | uniq %}
+<header class="panel{% unless include.home %} panel--inner{% endunless %}">
+  <div class="panel__id">
+    {% capture name %}{{ site.author.name | escape | replace_first: " ", ' <span class="nowrap">' }}</span>{% endcapture %}
+    {% if include.home %}<h1 class="panel__name">{{ name }}</h1>{% else %}<p class="panel__name"><a href="/">{{ name }}</a></p>{% endif %}
+    <p class="panel__role">{{ site.author.role | escape }}</p>
+  </div>
+  <div class="panel__bio">
+    {{ home_page.content | markdownify }}
+  </div>
+  {% if sections.size > 1 %}<nav class="panel__nav" aria-label="Sections">
+    <ul>
+      {% for section in sections %}<li><a href="/#{{ section | slugify }}">{{ section | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>{% endif %}
+  <div class="panel__foot">
+    <img class="panel__photo" src="{{ site.author.photo }}" alt="Portrait of {{ site.author.name | escape }}" width="320" height="320">
+    <div class="panel__contact">
+      <p class="panel__email"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+      <ul class="panel__links">
+        {% for link in site.data.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</header>

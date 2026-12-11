@@ -4,21 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% include analytics.html %}
-{% assign page_title = page.title | default: "" | strip %}
+{% comment %} A paper's own page takes its title, description and Scholar tags from _data/papers.yml.
+The test for page.paper matters: without it, the filter below returns the first paper on every page. {% endcomment %}
+{% assign paper = false %}{% if page.paper %}{% assign paper = site.data.papers | where: "id", page.paper | first %}{% endif %}
+{% assign page_title = page.title | default: paper.title | default: "" | strip %}
+{% assign description = page.description | default: paper.description %}
 <title>{% if page_title != "" %}{{ page_title | escape }} {{ site.title_separator }} {% endif %}{{ site.title | escape }}</title>
 {% assign canonical = page.url | replace: "index.html", "" | prepend: site.url %}
 <link rel="canonical" href="{{ canonical }}">
-{% if page.description %}<meta name="description" content="{{ page.description | strip_newlines | escape }}">
+{% if description %}<meta name="description" content="{{ description | strip_newlines | escape }}">
 {% endif %}<meta property="og:locale" content="{{ site.locale | default: 'en-US' }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:title" content="{% if page_title != "" %}{{ page_title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
 <meta property="og:url" content="{{ canonical }}">
-{% if page.description %}<meta property="og:description" content="{{ page.description | strip_newlines | escape }}">
-{% endif %}<script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ site.url | jsonify }}, "sameAs": [{{ site.author.googlescholar | jsonify }}] }
+{% if description %}<meta property="og:description" content="{{ description | strip_newlines | escape }}">
+{% endif %}{% comment %} sameAs lists the profile links that lead to other sites. {% endcomment %}
+{% assign profiles = site.data.links | where_exp: "link", "link.url contains '://'" | map: "url" %}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ site.url | jsonify }}, "sameAs": {{ profiles | jsonify }} }
 </script>
 <link href="{{ '/feed.xml' | prepend: site.url }}" type="application/atom+xml" rel="alternate" title="{{ site.title | escape }} Feed">
-{% include citation-meta.html %}
+{% include citation-meta.html paper=paper %}
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <noscript><style>.paper__body[hidden], .bibtex-entry[hidden] { display: block !important; }</style></noscript>
@@ -27,30 +33,47 @@
 
 {{ content }}
 
-<footer class="site-footer">
-  <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-  <a href="/privacy/">Privacy</a>
-</footer>
-
 <script>
-// Paper blocks: the arrow shows or hides a paper's details, the BibTeX button its citation.
+// Paper rows: a click on the title row shows or hides a paper's details (the title's
+// own link still opens the paper's page), and the BibTeX link shows or hides the citation.
 document.addEventListener("click", function (event) {
-  var toggle = event.target.closest(".paper__toggle");
+  var cite = event.target.closest(".bibtex-toggle");
+  if (cite) {
+    var entry = cite.closest(".paper").querySelector(".bibtex-entry");
+    var shown = cite.getAttribute("aria-expanded") === "true";
+    cite.setAttribute("aria-expanded", String(!shown));
+    entry.hidden = shown;
+    return;
+  }
+  var head = event.target.closest(".paper__head");
+  var toggle = head && !event.target.closest("a") ? head.querySelector(".paper__toggle") : null;
   if (toggle) {
     var body = document.getElementById(toggle.getAttribute("aria-controls"));
     var open = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!open));
     body.hidden = open;
-    return;
-  }
-  var button = event.target.closest(".bibtex-toggle");
-  if (button) {
-    var entry = button.closest(".paper__body").querySelector(".bibtex-entry");
-    var shown = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!shown));
-    entry.hidden = shown;
   }
 });
+
+// Section links in the panel: mark the section that is being read.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".panel__nav a"));
+  var pairs = links.map(function (link) { return { link: link, head: document.getElementById(link.hash.slice(1)) }; })
+                   .filter(function (pair) { return pair.head; });
+  if (!pairs.length) return;
+  function mark() {
+    var line = window.innerHeight * 0.35, current = 0;
+    pairs.forEach(function (pair, i) { if (pair.head.getBoundingClientRect().top <= line) current = i; });
+    // At the very end of a page that scrolls, the last section is the one in view.
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = pairs.length - 1;
+    pairs.forEach(function (pair, i) {
+      if (i === current) pair.link.setAttribute("aria-current", "location"); else pair.link.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  window.addEventListener("resize", mark);
+  mark();
+})();
 </script>
 </body>
 </html>

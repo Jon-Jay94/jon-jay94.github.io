@@ -1,50 +1,34 @@
 {% comment %}
-One paper on the home page.
+One paper on the home page: a row with the title, the authors and venue, and the
+paper's links. A click on the title row shows or hides the abstract and the
+presentations; the BibTeX link shows or hides the citation.
 
-Usage:
-{% include paper.html
-  title="Trading Volume and Monetary Policy Surprises"
-  coauthors="with A. Author & B. Author"
-  venue=""
-  status="Job Market Paper"
-  badges=""
-  page_url="/papers/some-paper/"
-  draft_url="/files/draft.pdf"
-  appendix_url="/files/internet_appendix.pdf"
-  ssrn_url="https://ssrn.com/..."
-  bibtex='@techreport{key2025,...}'
-  abstract="Abstract text."
-  presentations="AFA 2026*"
-  note="(* scheduled)"
-  figure="/images/figure.png"
-  expanded=true
-%}
+Usage: {% include paper.html paper=paper %}   (paper is one entry of _data/papers.yml)
 
-The title links to page_url, or to the draft when the paper has no page.
-expanded=true shows the details without a click.
-The script that makes the arrow and the BibTeX button work is in _layouts/default.html.
+The title links to the paper's own page if a file in _pages names the paper,
+and otherwise to its PDF. The script that makes the row work is in
+_layouts/default.html.
 {% endcomment %}
-{% assign paper_id = include.title | slugify %}
-{% assign paper_link = include.page_url | default: include.draft_url %}
-<article class="paper" id="paper-{{ paper_id }}">
+{% assign p = include.paper %}
+{% assign paper_page = site.pages | where: "paper", p.id | first %}
+{% assign paper_id = p.title | slugify %}
+{% assign foldable = false %}{% if p.abstract or p.presentations %}{% assign foldable = true %}{% endif %}
+<article class="paper{% if foldable %} paper--foldable{% endif %}" id="paper-{{ paper_id }}">
 <div class="paper__head">
-<h3 class="paper__title">{% if paper_link %}<a href="{{ paper_link }}"{% unless include.page_url %} target="_blank" rel="noopener noreferrer"{% endunless %}>{{ include.title }}</a>{% else %}{{ include.title }}{% endif %}{% if include.status %} <span class="badge">{{ include.status }}</span>{% endif %}</h3>
-<button class="paper__toggle" type="button" aria-expanded="{% if include.expanded %}true{% else %}false{% endif %}" aria-controls="paper-body-{{ paper_id }}" aria-label="Show or hide details"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button>
+<h3 class="paper__title">{% if paper_page %}<a href="{{ paper_page.url }}">{{ p.title }}</a>{% elsif p.pdf %}<a href="{{ p.pdf }}" target="_blank" rel="noopener noreferrer">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+{% if foldable %}<button class="paper__toggle" type="button" aria-expanded="{% if p.open %}true{% else %}false{% endif %}" aria-controls="paper-body-{{ paper_id }}" aria-label="Show or hide details"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button>{% endif %}
 </div>
-{% if include.coauthors or include.venue %}<p class="paper__meta">{% if include.coauthors %}<em>{{ include.coauthors }}</em>{% endif %}{% if include.venue %} · {{ include.venue }}{% endif %}</p>{% endif %}
-{% if include.badges %}<p class="paper__awards">{{ include.badges }}</p>{% endif %}
-<div class="paper__body" id="paper-body-{{ paper_id }}"{% unless include.expanded %} hidden{% endunless %}>
-{% if include.abstract %}<p class="label">Abstract</p>
-<div class="paper__abstract">{{ include.abstract | markdownify }}</div>{% endif %}
-{% if include.draft_url or include.appendix_url or include.ssrn_url or include.bibtex %}<div class="paper__links">
-{% if include.draft_url %}<a href="{{ include.draft_url }}" class="btn btn--small" target="_blank" rel="noopener noreferrer">Draft</a>{% endif %}
-{% if include.appendix_url %}<a href="{{ include.appendix_url }}" class="btn btn--small" target="_blank" rel="noopener noreferrer">Internet Appendix</a>{% endif %}
-{% if include.ssrn_url %}<a href="{{ include.ssrn_url }}" class="btn btn--small" target="_blank" rel="noopener noreferrer">SSRN</a>{% endif %}
-{% if include.bibtex %}<button class="btn btn--small bibtex-toggle" type="button" aria-expanded="false">BibTeX</button>{% endif %}
+{% if p.coauthors or p.venue %}<p class="paper__meta">{% if p.coauthors %}<em>{{ p.coauthors }}</em>{% endif %}{% if p.coauthors and p.venue %} · {% endif %}{% if p.venue %}<span class="paper__venue">{{ p.venue }}</span>{% endif %}</p>{% endif %}
+{% if p.pdf or p.links or p.bibtex %}<p class="paper__quick">
+{% if p.pdf %}<a href="{{ p.pdf }}" target="_blank" rel="noopener noreferrer">{{ p.pdf_label | default: "Draft" }}</a>{% endif %}
+{% for link in p.links %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.title }}</a>
+{% endfor %}{% if p.bibtex %}<button class="bibtex-toggle" type="button" aria-expanded="false">BibTeX</button>{% endif %}
+</p>{% endif %}
+{% if p.bibtex %}<pre class="bibtex-entry" hidden>{{ p.bibtex | escape }}</pre>{% endif %}
+{% if foldable %}<div class="paper__body" id="paper-body-{{ paper_id }}"{% unless p.open %} hidden{% endunless %}>
+{% if p.abstract %}<p class="label">Abstract</p>
+<div class="paper__abstract">{{ p.abstract | markdownify }}</div>{% endif %}
+{% if p.presentations %}<p class="label">Selected presentations</p>
+<p class="paper__presentations">{{ p.presentations }}{% if p.note %} {{ p.note }}{% endif %}</p>{% endif %}
 </div>{% endif %}
-{% if include.bibtex %}<pre class="bibtex-entry" hidden>{{ include.bibtex | escape }}</pre>{% endif %}
-{% if include.presentations %}<p class="label">Selected presentations</p>
-<p class="paper__presentations-text">{{ include.presentations }}{% if include.note %} {{ include.note }}{% endif %}</p>{% endif %}
-{% if include.figure %}<figure class="paper__figure"><img src="{{ include.figure }}" alt="Figure for {{ include.title | escape }}"></figure>{% endif %}
-</div>
 </article>

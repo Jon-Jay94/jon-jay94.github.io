@@ -1,6 +1,7 @@
 # Settings for jonasjensen.eu. GitHub Pages builds the site with Jekyll on every push.
-# The templates are in _layouts and _includes, the styles in assets/css/site.css,
-# the page texts in _pages, and the header links in _data/navigation.yml.
+# The papers are in _data/papers.yml and the profile links in _data/links.yml.
+# The introduction is the text of _pages/about.md; the other pages are in _pages too.
+# The templates are in _layouts and _includes, the styles in assets/css/site.css.
 
 # Site
 locale          : "en-US"
@@ -11,13 +12,12 @@ url             : https://jonasjensen.eu
 baseurl         : ""
 repository      : "jon-jay94/jon-jay94.github.io"
 
-# What the header of the home page and the footer show
+# What the panel and the footer show
 author:
-  name          : "Jonas Camargos-Jensen"
-  role          : "Research Economist, Banco de España"
-  email         : "jonas.camargosjensen@bde.es"
-  photo         : "/images/jonas-camargos-jensen.jpg"
-  googlescholar : "https://scholar.google.com/citations?user=Gt0vStwAAAAJ"
+  name  : "Jonas Camargos-Jensen"
+  role  : "Research Economist, Banco de España"
+  email : "jonas.camargosjensen@bde.es"
+  photo : "/images/jonas-camargos-jensen.jpg"
 
 # Google Analytics. Search Console verifies the site through this tag; keep it.
 analytics:

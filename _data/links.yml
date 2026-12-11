@@ -1,0 +1,6 @@
+# The links beside the photo, in this order. The email address comes first and
+# is set in _config.yml. About eight links fit; the panel has no room for more.
+- title: CV
+  url: /files/jonascamargosjensen_cv.pdf
+- title: Google Scholar
+  url: https://scholar.google.com/citations?user=Gt0vStwAAAAJ

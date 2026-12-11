@@ -1,0 +1,109 @@
+# Every paper on the site, written once.
+#
+# The home page lists the papers in the order of this file. A section appears
+# as soon as one paper names it, and the sections follow the order in which
+# they first appear here: to list publications first, put them first.
+#
+# A paper gets a page of its own, with the tags Google Scholar reads, when a
+# file in _pages names it:
+#
+#     ---
+#     layout: paper
+#     paper: <the paper's id>
+#     permalink: /papers/<the paper's id>/
+#     ---
+#
+# Fields. Only id, section and title are required.
+#
+#   id             short name, also used in the page's address; never change it
+#                  once the page is public
+#   section        the heading the paper is listed under
+#   title
+#   open           true shows the abstract on the home page without a click
+#   coauthors      as shown on the home page: "with A. Author & B. Author"
+#   venue          journal and year, or status: "Journal of Finance, 2031",
+#                  "Revise and resubmit, Journal of Finance"
+#   pdf            the paper itself: "Draft" on the home page ("pdf_label" sets
+#                  another word), "Download PDF" on the paper's page
+#   links          further links, in this order, each with a title and a url
+#   bibtex         the citation; braces need no protection in this file
+#   abstract
+#   presentations  one line, with ", " between the presentations
+#   note           added after the presentations, e.g. "(* scheduled)"
+#
+#   Only for a paper with a page of its own:
+#   authors        all authors in full, as the page shows them
+#   kind, year     the line under the authors: "Working paper", 2025
+#   description    one sentence for search engines
+#   scholar        what Google Scholar reads: authors surname first
+#                  ("Camargos-Jensen, Jonas"), date, and for a working paper
+#                  the institution and the number
+
+- id: trading-volume-and-monetary-policy-surprises
+  section: Working Papers
+  title: "Trading Volume and Monetary Policy Surprises"
+  open: true
+  pdf: /files/jonascamargosjensen_jmp.pdf
+  links:
+    - title: Internet Appendix
+      url: /files/jonascamargosjensen_jmp_internet_appendix.pdf
+    - title: SSRN
+      url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5859784
+  bibtex: |-
+    @techreport{camargosjensen2025vbs,
+      title  = {Trading Volume and Monetary Policy Surprises},
+      author = {Camargos-Jensen, Jonas},
+      year   = {2025},
+      type   = {SSRN Working Paper},
+      number = {5859784},
+      institution = {Frankfurt School of Finance \& Management},
+      url    = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5859784}
+    }
+  abstract: >-
+    This paper revisits two key assumptions behind high-frequency monetary policy surprises: fixed event windows and fixed loadings across the term structure. I introduce the Volume-based Monetary Policy Surprise (VBS), which determines announcement-specific event windows and loadings from observed trading volume. Relaxing these assumptions substantially increases the estimated effects of monetary policy: the VBS doubles the impact on Treasury yields and leads to a decline in consumer prices more than three times larger than with conventional surprises. The difference arises because its windows capture extended price discovery and its loadings adapt when the Federal Reserve communicates about the path of interest rates.
+  presentations: "AFA 2026 - Poster Session, 9th HEC Paris Finance PhD Workshop, Barcelona Summer Forum - Advances in Structural Shock Identification, 3rd PhD Workshop on Money & Finance at Sveriges Riksbank"
+  authors: "Jonas Camargos-Jensen"
+  kind: "Working paper"
+  year: 2025
+  description: "Introduces the Volume-based Monetary Policy Surprise (VBS), which determines announcement-specific event windows and loadings from observed trading volume."
+  scholar:
+    authors:
+      - "Camargos-Jensen, Jonas"
+    date: "2025"
+    institution: "Frankfurt School of Finance & Management"
+    number: "SSRN Working Paper 5859784"
+
+- id: liquidity-facilities-high-frequency-identification
+  section: Working Papers
+  title: "Liquidity Facilities: Evidence from High-Frequency Identification"
+  coauthors: "with L. Boneva & S. Weidner"
+  pdf: /files/bcjw_liquidity_facilities.pdf
+  # The draft prints the name as "Camargos Jensen", so this entry, the authors
+  # line and the Scholar tags keep that form.
+  bibtex: |-
+    @techreport{bonevacamargosjensenweidner2025,
+      title  = {Liquidity Facilities: Evidence from High-Frequency Identification},
+      author = {Boneva, Lena and {Camargos Jensen}, Jonas and Weidner, Stephanie},
+      year   = {2025},
+      institution = {Frankfurt School of Finance \& Management}
+    }
+  abstract: >-
+    This paper constructs a novel high-frequency liquidity news surprise to identify the effects of Federal Reserve liquidity facility announcements during the Global Financial Crisis and COVID-19 pandemic. Using local projections, we show that liquidity facility announcements substantially lower long-term Treasury yields, with a one percentage point expansionary surprise reducing 10-year yields by approximately 0.2 percentage points. This effect operates almost entirely through term premia rather than expected future short rates. Inconvenience yields on treasury securities fall substantially and primary dealers increase their relative holdings of Treasuries. Our findings demonstrate that liquidity facilities represent an effective tool which reduces risk premia during financial crises.
+  presentations: "Lancaster ETM Workshop 2024, ECB"
+  authors: "Lena Boneva, Jonas Camargos Jensen, Stephanie Weidner"
+  kind: "Working paper"
+  year: 2025
+  description: "A novel high-frequency liquidity news surprise identifies the effects of Federal Reserve liquidity facility announcements during the Global Financial Crisis and COVID-19 pandemic."
+  scholar:
+    authors:
+      - "Boneva, Lena"
+      - "Camargos Jensen, Jonas"
+      - "Weidner, Stephanie"
+    date: "2025"
+    institution: "Frankfurt School of Finance & Management"
+
+- id: trading-beliefs-and-monetary-policy-disagreement
+  section: Work in Progress
+  title: "Trading, Beliefs and Monetary Policy Disagreement"
+  coauthors: "with L. Henning & I. Kaminska"
+  presentations: "12th Uni York–BoE–BdF Asset Pricing Workshop 2025"

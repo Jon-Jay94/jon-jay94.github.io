@@ -2,31 +2,22 @@
 layout: default
 ---
 {% comment %}
-Home page. The page's text is split at its first horizontal rule (a line of
-three dashes in the Markdown): what comes before it is the introduction, shown
-beside the photo; what comes after it is the list of papers.
+Home page: the panel, then the papers of _data/papers.yml under their sections.
+The page's own text, _pages/about.md, is the introduction; the panel shows it.
 {% endcomment %}
-{% assign parts = content | split: "<hr />" %}
-<main class="wrap">
-
-  <div class="top">
-    <img class="top__photo" src="{{ site.author.photo }}" alt="Portrait of {{ site.author.name | escape }}" width="170" height="170">
-    <header class="top__head">
-      <h1 class="intro__name">{{ site.author.name | escape | replace_first: " ", ' <span class="nowrap">' }}</span></h1>
-      <p class="intro__role">{{ site.author.role | escape }}</p>
-      <ul class="intro__links">
-        <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
-        {% for link in site.data.navigation.main %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-        {% endfor %}<li><a href="{{ site.author.googlescholar }}">Google Scholar</a></li>
-      </ul>
-    </header>
-    <div class="top__bio">
-      {% if parts.size > 1 %}{{ parts | first }}{% endif %}
-    </div>
-  </div>
-
-  <div class="home__rest">
-    {% if parts.size > 1 %}{{ content | remove_first: parts[0] | remove_first: "<hr />" }}{% else %}{{ content }}{% endif %}
-  </div>
-
+<div class="split">
+{% include panel.html home=true %}
+<div class="split__main">
+<main class="research">
+{% assign sections = site.data.papers | map: "section" | uniq %}
+{% for section in sections %}
+<section class="section">
+<h2 class="section__title" id="{{ section | slugify }}">{{ section | escape }}</h2>
+{% assign papers = site.data.papers | where: "section", section %}
+{% for paper in papers %}{% include paper.html paper=paper %}{% endfor %}
+</section>
+{% endfor %}
 </main>
+{% include footer.html %}
+</div>
+</div>
