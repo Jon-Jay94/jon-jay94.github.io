@@ -5,7 +5,7 @@ redirect_from:
   - /terms/
 ---
 
-I am Jonas Camargos Jensen, and this is my personal website. It has no ads, comments or sign-up forms. It does count visits with Google Analytics, and the companies that deliver its pages receive your IP address.
+I am Jonas Camargos-Jensen, and this is my personal website. It has no ads, comments or sign-up forms. It does count visits with Google Analytics, and the companies that deliver its pages receive your IP address.
 
 ## Google Analytics
 
@@ -18,13 +18,12 @@ You can delete or block cookies in your browser settings. To keep your visits ou
 ## Companies that receive your IP address
 
 - **GitHub** hosts this site and [logs visitors' IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
-- **Google** runs Google Analytics and [supplies a font](https://fonts.google.com/faq#privacy).
-- **Cloudflare** supplies a script that displays formulas ([privacy policy](https://www.cloudflare.com/privacypolicy/)).
+- **Google** runs Google Analytics.
 
-All three are US companies.
+Both are US companies.
 
 ## Your rights
 
 EU data protection law gives you the right to see the personal data held about you, to have it corrected or deleted, and to object to its use. To do any of this or ask a question, email me at the address on this page. You can also complain to a data protection authority.
 
-*Last updated: 7 December 2026*
+*Last updated: 11 December 2026*
