@@ -51,17 +51,17 @@
       url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5859784
   bibtex: |-
     @techreport{camargosjensen2025vbs,
-      title  = {Trading Volume and Monetary Policy Surprises},
-      author = {Camargos-Jensen, Jonas},
-      year   = {2025},
-      type   = {SSRN Working Paper},
-      number = {5859784},
+      title       = {Trading Volume and Monetary Policy Surprises},
+      author      = {Camargos-Jensen, Jonas},
+      year        = {2025},
+      type        = {SSRN Working Paper},
+      number      = {5859784},
       institution = {Frankfurt School of Finance \& Management},
-      url    = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5859784}
+      url         = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5859784}
     }
   abstract: >-
     This paper revisits two key assumptions behind high-frequency monetary policy surprises: fixed event windows and fixed loadings across the term structure. I introduce the Volume-based Monetary Policy Surprise (VBS), which determines announcement-specific event windows and loadings from observed trading volume. Relaxing these assumptions substantially increases the estimated effects of monetary policy: the VBS doubles the impact on Treasury yields and leads to a decline in consumer prices more than three times larger than with conventional surprises. The difference arises because its windows capture extended price discovery and its loadings adapt when the Federal Reserve communicates about the path of interest rates.
-  presentations: "AFA 2026 - Poster Session, 9th HEC Paris Finance PhD Workshop, Barcelona Summer Forum - Advances in Structural Shock Identification, 3rd PhD Workshop on Money & Finance at Sveriges Riksbank"
+  presentations: "AFA 2026 (Poster), BSE Summer Forum 2025, 9th HEC Paris Finance PhD Workshop 2025, AEA 2025 (Poster), Third PhD Workshop in Money and Finance – Sveriges Riksbank 2024"
   authors: "Jonas Camargos-Jensen"
   kind: "Working paper"
   year: 2025
@@ -82,9 +82,9 @@
   # line and the Scholar tags keep that form.
   bibtex: |-
     @techreport{bonevacamargosjensenweidner2025,
-      title  = {Liquidity Facilities: Evidence from High-Frequency Identification},
-      author = {Boneva, Lena and {Camargos Jensen}, Jonas and Weidner, Stephanie},
-      year   = {2025},
+      title       = {Liquidity Facilities: Evidence from High-Frequency Identification},
+      author      = {Boneva, Lena and {Camargos Jensen}, Jonas and Weidner, Stephanie},
+      year        = {2025},
       institution = {Frankfurt School of Finance \& Management}
     }
   abstract: >-
