@@ -1,34 +1,56 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include analytics.html %}
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include analytics.html %}
+{% assign page_title = page.title | default: "" | strip %}
+<title>{% if page_title != "" %}{{ page_title | escape }} {{ site.title_separator }} {% endif %}{{ site.title | escape }}</title>
+{% assign canonical = page.url | replace: "index.html", "" | prepend: site.url %}
+<link rel="canonical" href="{{ canonical }}">
+{% if page.description %}<meta name="description" content="{{ page.description | strip_newlines | escape }}">
+{% endif %}<meta property="og:locale" content="{{ site.locale | default: 'en-US' }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{% if page_title != "" %}{{ page_title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
+<meta property="og:url" content="{{ canonical }}">
+{% if page.description %}<meta property="og:description" content="{{ page.description | strip_newlines | escape }}">
+{% endif %}<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ site.url | jsonify }}, "sameAs": [{{ site.author.googlescholar | jsonify }}] }
+</script>
+<link href="{{ '/feed.xml' | prepend: site.url }}" type="application/atom+xml" rel="alternate" title="{{ site.title | escape }} Feed">
+{% include citation-meta.html %}
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%Y%m%d%H%M' }}">
+<noscript><style>.paper__body[hidden], .bibtex-entry[hidden] { display: block !important; }</style></noscript>
+</head>
+<body>
 
-  <body>
+{{ content }}
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+<footer class="site-footer">
+  <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  <a href="/privacy/">Privacy</a>
+</footer>
 
-    {{ content }}
-
-    <!-- <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div> -->
-
-    <footer class="site-footer"><a href="{{ base_path }}/privacy/">Privacy</a></footer>
-
-    {% include scripts.html %}
-
-  </body>
+<script>
+// Paper blocks: the arrow shows or hides a paper's details, the BibTeX button its citation.
+document.addEventListener("click", function (event) {
+  var toggle = event.target.closest(".paper__toggle");
+  if (toggle) {
+    var body = document.getElementById(toggle.getAttribute("aria-controls"));
+    var open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    body.hidden = open;
+    return;
+  }
+  var button = event.target.closest(".bibtex-toggle");
+  if (button) {
+    var entry = button.closest(".paper__body").querySelector(".bibtex-entry");
+    var shown = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!shown));
+    entry.hidden = shown;
+  }
+});
+</script>
+</body>
 </html>

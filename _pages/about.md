@@ -1,4 +1,5 @@
 ---
+layout: home
 permalink: /
 title: ""
 excerpt: "About me"
@@ -44,23 +45,6 @@ paper2:
   presentations: "12th Uni York–BoE–BdF Asset Pricing Workshop 2025"
 
 ---
-<style>
-/* Homepage paper typography — hard override */
-.page__content .paper .paper__abstract,
-.page__content .paper .paper__abstract p {
-  font-size: 0.80rem !important;
-  line-height: 1.62 !important;
-}
-
-.page__content .paper .paper__presentations,
-.page__content .paper .paper__presentations p,
-.page__content .paper .paper__presentations ul,
-.page__content .paper .paper__presentations li {
-  font-size: 0.72rem !important;
-  line-height: 1.50 !important;
-}
-</style>
-
 Hi, I'm Jonas Camargos-Jensen. I'm a research economist in the Monetary Policy and Euro Area Economy Division at the **Banco de España**. I received my PhD in Financial Economics from the Frankfurt School of Finance & Management in 2026.
 
 My research lies at the intersection of **monetary economics and asset pricing**, focusing on how financial markets and central banks interact.

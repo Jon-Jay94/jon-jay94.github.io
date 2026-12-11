@@ -1,0 +1,22 @@
+#!/bin/bash
+# Build the site on this Mac, the way GitHub Pages does, into a folder outside the repository.
+#
+#   bin/build-local <output folder> [folder holding vendor/bundle]
+#
+# `bundle exec jekyll` does not work here: three compiled add-ons fail to install under the
+# system Ruby. None of them is needed to build, so this loads the installed Jekyll's libraries
+# directly. The build leaves Google Analytics out, so previews are not counted as visits.
+set -euo pipefail
+out=${1:?usage: bin/build-local <output folder> [folder holding vendor/bundle]}
+gems=${2:-$(cd "$(dirname "$0")/.." && pwd)}/vendor/bundle/ruby/2.6.0/gems
+[ -d "$gems" ] || { echo "No gems in $gems" >&2; exit 1; }
+cd "$(dirname "$0")/.."
+JEKYLL_NO_BUNDLER_REQUIRE=true /usr/bin/ruby -e '
+  Dir[File.join(ARGV[1], "*/lib")].sort.each { |dir| $LOAD_PATH.unshift(dir) }
+  require "jekyll"
+  Jekyll::Commands::Build.process(
+    "source" => Dir.pwd, "destination" => File.expand_path(ARGV[0]),
+    "analytics" => { "google" => { "tracking_id" => false } }
+  )
+' "$out" "$gems"
+rm -rf .sass-cache

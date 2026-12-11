@@ -1,0 +1,220 @@
+/* jonasjensen.eu: one centred column, Inter, and the palette of the talk decks. */
+
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/inter-400i.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter-700.woff2") format("woff2"); }
+
+:root {
+  /* ink, muted, hairline and navy are the colours of beamerthemeclean.sty */
+  --ink: #14181D;
+  --muted: #6B7480;
+  --hairline: #E3E7EB;
+  --navy: #1F5A85;
+  --body-soft: #333B45;
+  --wash: #F6F8FA;
+  --button: #475569;
+  --button-hover: #1E293B;
+  --column: 44rem;
+  --gutter: 1.25rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+@media (min-width: 40rem) { html { font-size: 17px; } }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--navy); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+p { margin: 0 0 0.9rem; }
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: clamp(2.25rem, 7vw, 5rem) var(--gutter) 3rem;
+}
+
+/* ---------- Home page, top: name, role and links, then the introduction beside the photo ---------- */
+
+.top {
+  display: grid;
+  grid-template-areas: "photo" "head" "bio";
+  gap: 1.15rem 2.1rem;
+  margin-bottom: 0.6rem;
+}
+.top__photo {
+  grid-area: photo;
+  width: 6.5rem; height: auto; aspect-ratio: 1;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--hairline);
+}
+.top__head { grid-area: head; }
+.top__bio { grid-area: bio; }
+.top__bio > :last-child { margin-bottom: 0; }
+
+.intro__name {
+  margin: 0;
+  /* scales with the window so the name stays on one line down to a 320px phone */
+  font-size: clamp(1.35rem, 6.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+.nowrap { white-space: nowrap; }
+.intro__role { margin: 0.35rem 0 0; color: var(--muted); }
+.intro__links {
+  display: flex; flex-wrap: wrap; gap: 0.1rem 1.35rem;
+  margin: 0.55rem 0 0; padding: 0;
+  list-style: none;
+  font-size: 0.94rem;
+}
+/* On a phone the address takes its own line, so the other links stay together. */
+@media (max-width: 27rem) { .intro__links li:first-child { flex-basis: 100%; } }
+
+@media (min-width: 40rem) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "head head" "bio photo";
+    row-gap: 1.7rem;
+    align-items: start;
+  }
+  .top__photo { width: 10rem; margin-top: 0.3rem; }
+}
+
+/* ---------- Home page, below the top: section headings and paper blocks ---------- */
+
+.home__rest h2 {
+  margin: 2.6rem 0 0.9rem;
+  font-size: 1.3rem; font-weight: 700;
+  line-height: 1.25; letter-spacing: -0.015em;
+}
+
+/* Each block draws a line above and below; the negative margin makes neighbours share one. */
+.paper {
+  margin-top: -1px;
+  padding: 1.05rem 0 1.15rem;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.paper__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.paper__title {
+  margin: 0;
+  font-size: 1.1rem; font-weight: 600;
+  line-height: 1.35; letter-spacing: -0.011em;
+}
+.paper__toggle {
+  flex: none;
+  display: grid; place-items: center;
+  width: 1.9rem; height: 1.9rem;
+  margin: -0.2rem -0.45rem 0 0; padding: 0;
+  border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted);
+  cursor: pointer;
+}
+.paper__toggle:hover { background: #EEF2F5; color: var(--ink); }
+.paper__toggle svg { width: 1rem; height: 1rem; transition: transform 0.18s ease; }
+.paper__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.paper__meta { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.paper__awards { margin: 0.3rem 0 0; font-size: 0.9rem; }
+.paper__body { margin-top: 0.9rem; }
+.paper__body > :last-child { margin-bottom: 0; }
+
+.badge {
+  display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.5rem;
+  border: 1px solid var(--hairline); border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  vertical-align: 0.12em;
+}
+.label {
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.paper__abstract { max-width: 41rem; margin: 0 0 1rem; color: var(--body-soft); font-size: 0.9rem; line-height: 1.65; }
+.paper__abstract > :last-child { margin-bottom: 0; }
+.paper__links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.05rem; }
+.paper__presentations-text { margin: 0 0 1.05rem; color: var(--body-soft); font-size: 0.84rem; line-height: 1.55; }
+.paper__figure { margin: 0 0 1.05rem; }
+.paper__figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+.btn {
+  display: inline-flex; align-items: center;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--button); border-radius: 6px;
+  background: var(--button); color: #fff;
+  font: inherit; font-size: 0.82rem; font-weight: 500; line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover, .btn:focus-visible { background: var(--button-hover); border-color: var(--button-hover); text-decoration: none; }
+
+.bibtex-entry {
+  margin: 0 0 1.05rem; padding: 0.85rem 1rem;
+  border: 1px solid var(--hairline); border-radius: 8px;
+  background: var(--wash);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem; line-height: 1.55;
+  white-space: pre; overflow-x: auto;
+}
+
+/* ---------- Inner pages: papers, privacy, page not found ---------- */
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  margin-bottom: 2.6rem; padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.94rem;
+}
+.topbar__name { color: var(--ink); font-weight: 600; }
+.topbar__links { display: flex; gap: 1.35rem; }
+.page__title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.45rem, 5vw, 1.95rem); font-weight: 700;
+  line-height: 1.2; letter-spacing: -0.02em;
+}
+.page h2 { margin: 2rem 0 0.55rem; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+.page ul { margin: 0 0 0.9rem; padding-left: 1.2rem; }
+.page li { margin: 0.3rem 0; }
+.page code {
+  padding: 0.1em 0.3em; border-radius: 4px;
+  background: var(--wash);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em;
+}
+.page .paper__meta { margin: 0 0 1.9rem; font-size: 1rem; }
+.page .paper__abstract { max-width: none; margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.6; }
+.page .paper__links { margin: 1.2rem 0 0; }
+.page .paper__presentations-text { margin: 0; font-size: 0.9rem; }
+.page .bibtex-entry { margin: 0; }
+.section-rule { margin: 2.4rem 0 1rem; border: 0; border-top: 1px solid var(--hairline); }
+.paper__small { margin: 0; font-size: 0.9rem; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  display: flex; flex-wrap: wrap; gap: 0.2rem 1.35rem;
+  max-width: var(--column); margin: 0 auto; padding: 0 var(--gutter) 2.5rem;
+  font-size: 0.8rem;
+}
+.site-footer a { color: var(--muted); }
+
+@media print {
+  .paper__toggle, .site-footer, .topbar__links { display: none; }
+  .paper__body[hidden] { display: block !important; }
+}
